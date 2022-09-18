@@ -19,7 +19,8 @@ weather-store 主要是接受从 cronjob 事件更新存储天气信息，存为
 2.接受事件是用 post 接受 不是 Emitter.on('cloudevent', emit);`
 部署:
      (1) weather-store.yaml
-`apiVersion: serving.knative.dev/v1
+```
+apiVersion: serving.knative.dev/v1
 kind: Service
 metadata:
   name: weather-store
@@ -42,11 +43,12 @@ spec:
               containerPort: 3001  # 端口为8080的时候服务起不起来
           # env:
           # - name: isTest
-          #   value: 'true'`
+          #   value: 'true'
+```
 
   (2). weather-cronjob.yaml
-
- `apiVersion: sources.knative.dev/v1
+```
+apiVersion: sources.knative.dev/v1
 kind: PingSource
 metadata:
   name: weather-cronjob
@@ -59,7 +61,8 @@ spec:
    ref: 
       apiVersion: serving.knative.dev/v1
       kind: Service
-      name: weather-store`
+      name: weather-store
+```
 注意点
 
      schedule: 只有5位 即从分钟开始定时任务
@@ -76,7 +79,8 @@ spec:
 2.2  weather-service 主要对外提供接口服务，查询天气信息
 ![image](https://user-images.githubusercontent.com/4131679/190892263-080f05d9-5895-4c11-afa7-f8b878e91a87.png)
 weather-service.yaml
-`apiVersion: serving.knative.dev/v1
+```
+apiVersion: serving.knative.dev/v1
 kind: Service
 metadata:
   name: weather-service
@@ -98,7 +102,7 @@ spec:
               containerPort: 3000  # 端口为8080的时候服务起不起来
           env:
           - name: isTest
-            value: 'true'`
+            value: 'true'```
 部署&验证
 ![image](https://user-images.githubusercontent.com/4131679/190892289-1ece772a-33c8-4536-9be2-2cdf28299b61.png)
 ![image](https://user-images.githubusercontent.com/4131679/190892294-10d26fb7-d28c-47da-85de-4cc093706adc.png)
