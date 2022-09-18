@@ -1,4 +1,4 @@
-一. 部署代码 为了区分不同的版本号 用 RESOURCE 标记
+## 一. 部署代码 为了区分不同的版本号 用 RESOURCE 标记
 ```
 const express = require('express')
 const app = express()
@@ -17,9 +17,9 @@ app.listen(port, () => {
   console.log(`Example app listening on port ${port}`, `http://localhost:${port}`)
 })
 ```
-二. 打包代码 上传镜像仓库
+## 二. 打包代码 上传镜像仓库
 ![image](https://user-images.githubusercontent.com/4131679/190893751-00acb79e-9472-4771-9111-f7c1425f1a6e.png)
-三. 部署 版本一  revision-v1
+## 三. 部署 版本一  revision-v1
 ```
 apiVersion: serving.knative.dev/v1
 kind: Service
@@ -272,7 +272,7 @@ welcome to  v1  app
 版本回滚
 Knative Service 的 Revision 是不能修改的，每次 Service Spec 的更新创建的 Revision 都会保留在 kube-apiserver 中。如果应用发布到某个新版本发现有问题想要回滚到老版本的时候只需要指定相应的 Revision，然后把流量转发过去就行了。
 
-小结\
+## 小结\
 Knative Service 的灰度、回滚都是基于流量的。Workload(Pod) 是根据过来的流量自动创建出来的。所以在 Knative Serving 模型中流量是核心驱动。这和传统的应用发布、灰度模型是有区别的。
 
 假设有一个应用 app1 ，传统的做法首先是设置应用的实例个数( Kubernetes 体系中就是 Pod )，我们假设实例个数是 10 个。如果要进行灰度发布，那么传统的做法就是先发布一个 Pod，此时 v1 和 v2 的分布方式是：v1 的 Pod 9个，v2 的 Pod 1 个。如果要继续扩大灰度范围的话那就是 v2 的 Pod 数量变多，v1 的 Pod 数量变少，但总的 Pod 数量维持 10 个不变。
