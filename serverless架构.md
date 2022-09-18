@@ -1,4 +1,4 @@
-一. serveless = Fass + Bass
+一. serveless = Fass + Bass\
 1.1  Fass架构介绍
 
   Fass 架构屏蔽了许多底层实现，可以让使用者更加专注于业务。总的来说，Fass 架构帮助开发者做了下面几件事
