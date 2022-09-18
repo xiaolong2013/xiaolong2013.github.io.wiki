@@ -102,7 +102,8 @@ spec:
               containerPort: 3000  # 端口为8080的时候服务起不起来
           env:
           - name: isTest
-            value: 'true'```
+            value: 'true'
+```
 部署&验证
 ![image](https://user-images.githubusercontent.com/4131679/190892289-1ece772a-33c8-4536-9be2-2cdf28299b61.png)
 ![image](https://user-images.githubusercontent.com/4131679/190892294-10d26fb7-d28c-47da-85de-4cc093706adc.png)
@@ -110,7 +111,8 @@ spec:
 ![image](https://user-images.githubusercontent.com/4131679/190892297-2246813b-2171-403f-8887-514bc3abe25c.png)
 ![image](https://user-images.githubusercontent.com/4131679/190892300-88f68606-47b6-4a72-ab11-eab2fa01550b.png)
 weather-event-source.yaml
-`apiVersion: sources.knative.dev/v1
+```
+apiVersion: sources.knative.dev/v1
 kind: ContainerSource
 metadata:
   name: weather-event-source
@@ -124,12 +126,14 @@ spec:
     ref:
       apiVersion: serving.knative.dev/v1
       kind: Service
-      name: weather-notify`
+      name: weather-notify
+```
 2.4 weather-wechat-notify  主要是企业微信 发送通知
 ![image](https://user-images.githubusercontent.com/4131679/190892318-ff2b9d3d-3d97-41da-8975-49b9f18af9d9.png)
 注意点 不需要对 req header 和 body 做转化
 weather-notify.yaml
-`apiVersion: serving.knative.dev/v1
+```
+apiVersion: serving.knative.dev/v1
 kind: Service
 metadata:
   name: weather-notify
@@ -151,14 +155,16 @@ spec:
               containerPort: 3003  # 端口为8080的时候服务起不起来
           env:
           - name: isTest
-            value: 'true'`
+            value: 'true'
+```
 部署 &  验证  当服务启动的时候 能正常发出去消息  天气通知服务也能接受请求并通过企业微信通知
 ![image](https://user-images.githubusercontent.com/4131679/190892344-a25b6b02-53d8-4dde-a21e-c3be5e33f447.png)
 ![image](https://user-images.githubusercontent.com/4131679/190892352-67ecf172-bce9-42ad-9cba-923e01606053.png)
 ![image](https://user-images.githubusercontent.com/4131679/190892359-3b1db3b5-0c8a-4c86-91ff-18a3535b4f85.png)
 2.5 Trigger/Broker 事件模型驱动
 (1)  weather-broker.yaml
-`apiVersion: eventing.knative.dev/v1
+```
+apiVersion: eventing.knative.dev/v1
 kind: Broker
 metadata:
   name: weather-broker
@@ -175,9 +181,11 @@ spec:
     ref:
       apiVersion: serving.knative.dev/v1
       kind: Service
-      name: weather-notify`
+      name: weather-notify
+```
 (3) weather-event-source.yaml
-`apiVersion: sources.knative.dev/v1
+```
+apiVersion: sources.knative.dev/v1
 kind: ContainerSource
 metadata:
   name: weather-event-source
@@ -196,9 +204,11 @@ spec:
       # name: weather-notify
       apiVersion: eventing.knative.dev/v1
       kind: Broker
-      name: weather-broker`
+      name: weather-broker
+```
 (4) weather-notify.yaml
-`apiVersion: serving.knative.dev/v1
+```
+apiVersion: serving.knative.dev/v1
 kind: Service
 metadata:
   name: weather-notify
@@ -226,7 +236,8 @@ spec:
             - name: dayweather
               value: '晴天☀️'
             - name: msg
-              value: '阳光明媚'`
+              value: '阳光明媚'
+```
 部署 & 验证
 ![image](https://user-images.githubusercontent.com/4131679/190892428-c297c3aa-445c-4f5d-899f-4cbd2e930fa0.png)
 ![image](https://user-images.githubusercontent.com/4131679/190892435-e95b51a7-8a9d-451e-98e0-7776e119f01c.png)
