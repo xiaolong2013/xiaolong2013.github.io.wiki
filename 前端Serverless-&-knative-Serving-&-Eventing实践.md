@@ -8,15 +8,20 @@ Knative Eventing 使用标准的 HTTP POST 请求在事件生产者和接收者�
 ![image](https://user-images.githubusercontent.com/4131679/190891733-3476bb00-7f5b-478c-a263-3aaf66a178da.png)
 ![image](https://user-images.githubusercontent.com/4131679/190891736-4676aee9-58da-4682-b5fc-e99144205edd.png)
 1、创建一个简单的broker
-`apiVersion: eventing.knative.dev/v1
+```
+apiVersion: eventing.knative.dev/v1
 kind: Broker
 metadata:
  name: default
- namespace: knative-event-example`
-`kubectl apply -f broker.yml`
+ namespace: knative-event-example
+```
+```
+kubectl apply -f broker.yml
+```
 ![image](https://user-images.githubusercontent.com/4131679/190891856-9612eb6e-a955-4250-92a9-edd45bf72244.png)
 2、创建trigger
-`apiVersion: eventing.knative.dev/v1
+```
+apiVersion: eventing.knative.dev/v1
 kind: Trigger
 metadata:
   name: nodejs-hello-test-trigger
@@ -32,15 +37,18 @@ spec:
      kind: Service
      name: nodejs-hello-test # 发布的midway oss服务
      namespace: ins-frontend-console-test
-    uri: /bapi/ins-oss-biz/oss/uploadFile  # 触发器默认会触发 我们oss服务的/bapi/ins-oss-biz/oss/uploadFile路径。 不设置url的话会触发根路径`     
-
-`kubectl apply -f trigger.yml`
+    uri: /bapi/ins-oss-biz/oss/uploadFile  # 触发器默认会触发 我们oss服务的/bapi/ins-oss-biz/oss/uploadFile路径。 不设置url的话会触发根路径
+```    
+```
+kubectl apply -f trigger.yml
+```
 ![image](https://user-images.githubusercontent.com/4131679/190891889-2b141f8a-59a0-47f9-8602-8d8d423f0d7b.png)
 3、创建事件并验证服务。
 进入一个pod终端, 这里使用辰良之前创建好的curl pod
 ![image](https://user-images.githubusercontent.com/4131679/190891898-88fc3d6f-480e-404d-9b66-5d05d4ac7dba.png)
 利用curl模拟事件源发送事件, 类型为'http'
-`curl -i  "http://broker-ingress.knative-eventing.svc.cluster.local/knative-event-example/default"\
+```
+curl -i  "http://broker-ingress.knative-eventing.svc.cluster.local/knative-event-example/default"\
 -X POST\
 -H "Ce-datacontenttype: application/json"\
 -H 'Ce-Data: {"authorization":"eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ7XCJtZXJjaGFudENvZGVcIjpcIjQyNTg2MTg4XCIsXCJtZXJjaGFudElkXCI6XCIxXCIsXCJtZXJjaGFudE5hbWVcIjpcInRlc3RcIn0iLCJpc3MiOiJhdXRoIiwiYXVkIjoiIiwiaWF0IjoxNjQ2MTE0MDgyLCJleHAiOjE2NDYxMjEyODJ9.2jxvfLHGTA5NQ94o0VwV_h42lZzbzjqslX4nkJdFVoA", "cookie": "c-token=eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ7XCJtZXJjaGFudENvZGVcIjpcIjQyNTg2MTg4XCIsXCJtZXJjaGFudElkXCI6XCIxXCIsXCJtZXJjaGFudE5hbWVcIjpcInRlc3RcIn0iLCJpc3MiOiJhdXRoIiwiYXVkIjoiIiwiaWF0IjoxNjQ2MTE0MDgyLCJleHAiOjE2NDYxMjEyODJ9.2jxvfLHGTA5NQ94o0VwV_h42lZzbzjqslX4nkJdFVoA"}'\
@@ -49,7 +57,8 @@ spec:
 -H "Ce-Type: http"\
 -H "Ce-Source: not-sendoff"\
 -F 'file=@aaa.json'\
--F bizType=product`
+-F bizType=product
+```
 
 请求broker必须为Post请求
 发送的CloudEvent参数都放在http header里面，且以Ce/ce开头,    如事件类型type, 要用’Ce-Type‘字段
