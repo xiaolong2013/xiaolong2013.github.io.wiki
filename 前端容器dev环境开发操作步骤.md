@@ -46,7 +46,7 @@ docker run -p 3000:80 -d --name console console-front-02   -d 以后台的方式
 3.docker push registry.local.harbor/aperd-console-front-02:v2     
 ![image](https://user-images.githubusercontent.com/4131679/190895582-ec1a25bd-35b0-40a0-9966-6ddc741caf9a.png)
 ### 3.6 在Rancher 上部署
-![image](https://user-images.githubusercontent.com/4131679/190895590-248aa6f0-d8db-42c2-bdb8-b4e5421bfb7b.png)
+
    点击 Deploy
 
 ![image](https://user-images.githubusercontent.com/4131679/190895599-9d33d915-0e1b-4889-9c2d-1ae5ad4339ed.png)
