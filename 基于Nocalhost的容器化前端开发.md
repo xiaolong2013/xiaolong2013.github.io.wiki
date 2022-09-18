@@ -97,10 +97,7 @@ containers:
 ![image](https://user-images.githubusercontent.com/4131679/190895930-8a483d17-068f-4b2d-9707-fa88b788cf7d.png)
 鼠标右击，可以执行编辑 mainfest  端口转发  容器日志查看 重启 pod  打开远端控制台等操作
 ### 总结下就是:  
-
-   1. nocalhost 进入开发模式的时候 把本地的开发镜像替换掉远程容器里面的镜像
-
-   2.用替换掉的镜像启动新的pod 并替换旧的 pod
-
-   3. 用sideCar 容器对文件进行实时的同步
+* nocalhost 进入开发模式的时候 把本地的开发镜像替换掉远程容器里面的镜像
+* 用替换掉的镜像启动新的pod 并替换旧的 pod
+* 用sideCar 容器对文件进行实时的同步
 
