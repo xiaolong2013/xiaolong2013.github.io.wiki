@@ -14,9 +14,11 @@ weather-store 主要是接受从 cronjob 事件更新存储天气信息，存为
 天气Api 为 高德开放api 需自己申请开通服务
 踩坑点:
   需要引入cloudEvents包 主要处理云事件的相关操作
- `const receivedEvent = HTTP.toEvent({ headers: req.headers, body: req.body });
+``` 
+const receivedEvent = HTTP.toEvent({ headers: req.headers, body: req.body });
 1.需要对事件做转化
-2.接受事件是用 post 接受 不是 Emitter.on('cloudevent', emit);`
+2.接受事件是用 post 接受 不是 Emitter.on('cloudevent', emit);
+```
 部署:
      (1) weather-store.yaml
 ```
