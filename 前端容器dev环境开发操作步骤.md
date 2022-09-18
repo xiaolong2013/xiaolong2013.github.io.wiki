@@ -5,7 +5,7 @@
 ### 2.2 安装插件 sftp 1.13.2
 ![image](https://user-images.githubusercontent.com/4131679/190895370-cb108139-2f30-4c82-baee-91512dbb7c04.png)
 ### 2.3 sftp.json 配置文件
-![image](https://user-images.githubusercontent.com/4131679/190895381-07c07c41-5d74-4154-9ff1-6f242d827267.png)
+
 ### 2.4 查看是否连接上以及远端的dev的代码目录结构
 ![image](https://user-images.githubusercontent.com/4131679/190895390-19299a6d-1c15-4b71-a64f-99414be35c36.png)
 ### 2.5 文件保存的话会自动上传到dev  也可以手动同步本地代码到dev 环境
