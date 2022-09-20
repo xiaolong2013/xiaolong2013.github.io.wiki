@@ -1,5 +1,5 @@
-一. 安装 docker &  k8s
- 1.1 直接到 docker 官网下载 docker-desktop 
+## 一. 安装 docker &  k8s
+ ### 1.1 直接到 docker 官网下载 docker-desktop 
 
   https://www.docker.com/products/docker-desktop     
 
@@ -11,7 +11,7 @@
  
 ![image](https://user-images.githubusercontent.com/4131679/190893439-b7df22ce-7394-4484-ae85-8d70de319b87.png)
 ![image](https://user-images.githubusercontent.com/4131679/190893443-a8418caf-e397-4f24-860c-cdb6bd460e89.png)
-1.2 docker 基本命令操作
+### 1.2 docker 基本命令操作
 
  (1)  打镜像 
  在项目目录下创建 Dockerfile
@@ -23,7 +23,7 @@
 (2) 打给镜像打tag & 推送镜像到docker hub 仓库 
 ![image](https://user-images.githubusercontent.com/4131679/190893472-fe801703-f452-441c-96c5-d4d88aca94b8.png)
 ![image](https://user-images.githubusercontent.com/4131679/190893477-4d3173b2-ca96-4494-8a6e-041e80565d98.png)
- 1.3 开启 & 安装 k8s 集群
+ ### 1.3 开启 & 安装 k8s 集群
  (1).开启 k8s
  
 ![image](https://user-images.githubusercontent.com/4131679/190893487-50b193ca-102c-4fa3-98eb-f428bd7440d2.png)
@@ -31,8 +31,8 @@
 ![image](https://user-images.githubusercontent.com/4131679/190893495-4f70c680-aa1d-4b4a-8612-9724da99ae74.png)
  (3) docker engine 因 hub 下载资源很慢 所有需要配置 镜像加速 
 ![image](https://user-images.githubusercontent.com/4131679/190893505-5636b11a-3ccb-482e-a27f-3a5d0dd1e63e.png)
-二.  编写代码& 并基于k8s 运行
- 2.1 使用 koa 编写测试代码
+## 二.  编写代码& 并基于k8s 运行
+ ### 2.1 使用 koa 编写测试代码
  ```
 const Koa = require('koa');
 const app = new Koa();
@@ -97,8 +97,8 @@ spec:
  通过 curl 访问
 ![image](https://user-images.githubusercontent.com/4131679/190893553-dad1ce65-7b6b-4691-850f-59b7b8af2922.png)
 
-三. 安装 istio
- 3.1 下载 istio
+## 三. 安装 istio
+###  3.1 下载 istio
  curl -L https://istio.io/downloadIstio | sh -
  
 ![image](https://user-images.githubusercontent.com/4131679/190893569-a87c0d52-ad5b-46f1-a8a5-8d805b33b277.png)
@@ -108,7 +108,7 @@ spec:
 默认 Istio 不会开启 Sidecar 注入，这个需要手动开启。可以通过给命名空间 default 打上 label，让部署的 Pod 自动打开 Sidecar。
       kubectl label ns default istio-injection=enabled
 
- 3.2 部署应用 & 测试访问
+ ### 3.2 部署应用 & 测试访问
  ```
  apiVersion: v1
 kind: Service
@@ -158,9 +158,9 @@ spec:
 ![image](https://user-images.githubusercontent.com/4131679/190893606-cf8e8d0b-f98c-4f0a-bc52-ea247e2f432c.png)
 访问正常
 
-四. 安装 knative
+## 四. 安装 knative
   knative 主要包括 servering 和 eventing
-4.1 用 kubectl 安装 
+### 4.1 用 kubectl 安装 
 
   (1) 安装 servering
 
@@ -175,7 +175,7 @@ spec:
    kubectl --namespace istio-system get service istio-ingressgateway
 ![image](https://user-images.githubusercontent.com/4131679/190893635-dfa931b8-3f74-470f-acf7-a55e7966ca99.png)
 ![image](https://user-images.githubusercontent.com/4131679/190893640-afd5f0d4-99f5-4dca-805a-600c550d6ff1.png)
- 4.2 部署应用& 访问
+###  4.2 部署应用& 访问
  ```
  apiVersion: serving.knative.dev/v1
 kind: Service
@@ -198,7 +198,7 @@ spec:
             - name: firstApp
               value: 'true'
 ```
-# 部署
+##部署
 
   kubectl apply -f myapp.yaml 
 
