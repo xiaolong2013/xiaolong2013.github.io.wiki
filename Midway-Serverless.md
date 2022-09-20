@@ -1,4 +1,4 @@
-一. Midway Serverless 能做什么
+## 一. Midway Serverless 能做什么
 Midway Serverless 是用于构建 Node.js 云函数的 Serverless 框架。帮助您在云原生时代大幅降低维护成本，更专注于产品研发。
 
 跨云厂商：一份代码可在多个云平台间快速部署，不用担心你的产品会被云厂商所绑定。
@@ -6,13 +6,13 @@ Midway Serverless 是用于构建 Node.js 云函数的 Serverless 框架。帮�
 代码复用：通过框架的依赖注入能力，让每一部分逻辑单元都天然可复用，可以快速方便地组合以生成复杂的应用。
 传统迁移：通过框架的运行时扩展能力，让 Egg.js 、Koa、Express.js 等传统应用无缝迁移至各云厂商的云函数
 你可以使用  Midway 来构建你的全栈应用，也可以发布的函数服务 ，Restful 接口等，也可以加上前端（react，vue）代码构建中后台项目，也可以使用 Midway 提供的方案迁移传统的 Egg/Koa/Express 应用上弹性容器。\
-二. Midway Serverless 和 Midway 的关系
+## 二. Midway Serverless 和 Midway 的关系
 Midway Serverless 是 Midway 产出的一套面向 Serverless 云平台的开发方案。其内容主要包括函数框架 @midwayjs/faas ，以及一系列跟平台配套的工具链，启动器等。
 
 在 Midway Serverless 2.0 之后，Midway Serverless 和 Midway 的能力复用，有着相同的 CLI 工具链，编译器，装饰器等等。
 
 当前，Midway Serverless 主要面向的是 函数（FaaS）场景。\
-三. 函数（FaaS）能做什么
+## 三. 函数（FaaS）能做什么
 很多人对函数还不是很清楚或者不了解他能做什么。当前的函数，可以当做一个小容器，原来我们要写一个完整的应用来承载能力，现在只需要写中间的逻辑部分，以及考虑输入和输出的数据。
 
 通过绑定平台的触发器，可以承载例如 HTTP，Socket 等流量。
@@ -23,7 +23,7 @@ Midway Serverless 是 Midway 产出的一套面向 Serverless 云平台的开发
 
 随着时间的更替，平台的迭代，函数的能力会越来越强，而用户的上手成本，服务器成本则会越来越低。\
 
-四. 函数不能做什么
+## 四. 函数不能做什么
 函数的架构决定了，有些需求是无法支持的，另外，函数和应用在能力上还是有一定的区别。
 
 函数不适用：
@@ -38,7 +38,7 @@ Midway Serverless 是 Midway 产出的一套面向 Serverless 云平台的开发
 大量服务端渲染（服务端渲染需要缓存，不是很适合函数场景）
 以上的部分场景，可以使用原应用模式来开发，然后用 现有的迁移方案 来接入 serverless 弹性容器。
 
-五. 术语描述
+## 五. 术语描述
 函数
 
 逻辑意义上的一段代码片段，通过常见的入口文件包裹起来执行。函数是单一链路，并且无状态的，现在很多人认为，Serverless = FaaS + BaaS ，而 FaaS 则是无状态的函数，BaaS 解决带状态的服务。
