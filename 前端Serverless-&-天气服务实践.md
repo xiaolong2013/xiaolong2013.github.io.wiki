@@ -72,13 +72,13 @@ spec:
      cronjobsource 已经不存在了 用 PingSource 代替 
 
 ![image](https://user-images.githubusercontent.com/4131679/190892205-0c64f46e-8cfa-4030-b27b-77c1b59825a3.png)
-接下来开始部署 weather-store 和 weather-cronjob
+### 接下来开始部署 weather-store 和 weather-cronjob
 ![image](https://user-images.githubusercontent.com/4131679/190892219-942911cd-6b05-417a-b4d1-157b1d72509d.png)
-以上服务 正常 启动: 通过查看日志 能正常打印出日志 服务运行正常
+### 以上服务 正常 启动: 通过查看日志 能正常打印出日志 服务运行正常
 ![image](https://user-images.githubusercontent.com/4131679/190892237-a6a5a6e9-1768-4a3b-8f1c-99442c0a8a3a.png)
-通过查看服务 data.json 也已经生成
+### 通过查看服务 data.json 也已经生成
 ![image](https://user-images.githubusercontent.com/4131679/190892253-c7464128-e75a-4bfe-be78-84ab9db7c28c.png)
-2.2  weather-service 主要对外提供接口服务，查询天气信息
+### 2.2  weather-service 主要对外提供接口服务，查询天气信息
 ![image](https://user-images.githubusercontent.com/4131679/190892263-080f05d9-5895-4c11-afa7-f8b878e91a87.png)
 weather-service.yaml
 ```
@@ -109,7 +109,7 @@ spec:
 部署&验证
 ![image](https://user-images.githubusercontent.com/4131679/190892289-1ece772a-33c8-4536-9be2-2cdf28299b61.png)
 ![image](https://user-images.githubusercontent.com/4131679/190892294-10d26fb7-d28c-47da-85de-4cc093706adc.png)
-2.3 weacher-event-source 自定义事件源
+### 2.3 weacher-event-source 自定义事件源
 ![image](https://user-images.githubusercontent.com/4131679/190892297-2246813b-2171-403f-8887-514bc3abe25c.png)
 ![image](https://user-images.githubusercontent.com/4131679/190892300-88f68606-47b6-4a72-ab11-eab2fa01550b.png)
 weather-event-source.yaml
