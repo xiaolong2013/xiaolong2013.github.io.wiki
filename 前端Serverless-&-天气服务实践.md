@@ -1,12 +1,12 @@
-基于 Knative Serverless 技术实现天气服务
-整体流程图
+## 基于 Knative Serverless 技术实现天气服务
+### 整体流程图
 ![image](https://user-images.githubusercontent.com/4131679/190892097-da114ed0-b561-4a5c-89d8-c61a63ac240c.png)
-通过 CronJob 事件源，每隔 1分钟定时发送定时事件，将天气信息，存储更新到文件
-提供 RESTful API 查询天气信息
-基于 ContainerSource 用nodejs写的自定义事件源
-通过 Broker/Trigger 和 souce-service 事件驱动模型 ，订阅天气信息
-根据订阅收到的天气信息进行企业微信通知。
-1.1 根据以上的需求 拆分出的服务为 weather-service、weather-store、weather-event-source、weather-wechat-notify 四个服务
+* 通过 CronJob 事件源，每隔 1分钟定时发送定时事件，将天气信息，存储更新到文件
+* 提供 RESTful API 查询天气信息
+* 基于 ContainerSource 用nodejs写的自定义事件源
+* 通过 Broker/Trigger 和 souce-service 事件驱动模型 ，订阅天气信息
+* 根据订阅收到的天气信息进行企业微信通知。
+### 1.1 根据以上的需求 拆分出的服务为 weather-service、weather-store、weather-event-source、weather-wechat-notify 四个服务
 ![image](https://user-images.githubusercontent.com/4131679/190892118-9eb9ba6e-b9ca-43ab-99e9-3736460c3f84.png)
 weather-store 主要是接受从 cronjob 事件更新存储天气信息，存为 文件 data.json
 逻辑部分
