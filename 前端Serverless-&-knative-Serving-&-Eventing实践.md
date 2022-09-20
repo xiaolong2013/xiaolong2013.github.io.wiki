@@ -1,13 +1,13 @@
-一、Knative Eventing&Knative Serving(Midway oss服务)结合实践
+## Knative Eventing&Knative Serving结合实践
 Knative Eventing 使用标准的 HTTP POST 请求在事件生产者和接收者之间发送和接收事件。这些事件符合[CloudEvents 规范](https://github.com/cloudevents/spec/blob/v1.0.1/spec.md#extension-context-attributes)，允许以任何编程语言创建、解析、发送和接收事件。
 [Brokers](https://knative.dev/docs/eventing/broker/)和[Triggers](https://knative.dev/docs/eventing/broker/triggers/)提供了一个“事件网格”模型，它允许事件生产者将事件传递给Broker，然后Broker 使用Triggers 将它们统一分发给消费者。
 
 这带来了以下好处：
-        1、消费者可以注册特定类型的事件，而无需直接与事件生产者协商。
-        2、底层平台可以使用指定的过滤条件优化事件路由。
+1. 消费者可以注册特定类型的事件，而无需直接与事件生产者协商。
+2. 底层平台可以使用指定的过滤条件优化事件路由。
 ![image](https://user-images.githubusercontent.com/4131679/190891733-3476bb00-7f5b-478c-a263-3aaf66a178da.png)
 ![image](https://user-images.githubusercontent.com/4131679/190891736-4676aee9-58da-4682-b5fc-e99144205edd.png)
-1、创建一个简单的broker
+### 1、创建一个简单的broker
 ```
 apiVersion: eventing.knative.dev/v1
 kind: Broker
@@ -19,7 +19,7 @@ metadata:
 kubectl apply -f broker.yml
 ```
 ![image](https://user-images.githubusercontent.com/4131679/190891856-9612eb6e-a955-4250-92a9-edd45bf72244.png)
-2、创建trigger
+### 2、创建trigger
 ```
 apiVersion: eventing.knative.dev/v1
 kind: Trigger
@@ -43,7 +43,7 @@ spec:
 kubectl apply -f trigger.yml
 ```
 ![image](https://user-images.githubusercontent.com/4131679/190891889-2b141f8a-59a0-47f9-8602-8d8d423f0d7b.png)
-3、创建事件并验证服务。
+### 3、创建事件并验证服务。
 进入一个pod终端, 这里使用辰良之前创建好的curl pod
 ![image](https://user-images.githubusercontent.com/4131679/190891898-88fc3d6f-480e-404d-9b66-5d05d4ac7dba.png)
 利用curl模拟事件源发送事件, 类型为'http'
