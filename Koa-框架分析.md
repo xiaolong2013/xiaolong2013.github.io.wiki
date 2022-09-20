@@ -766,6 +766,434 @@ function respond(ctx) {
  
 module.exports.HttpError = HttpError;
 ```
+先创建一个koa实例，然后在服务器启动前 app.use 先把中间件加入到 this.middlewave队列中， 然后把定一个handleRequest 对象传入到 http.createServer中，并监听端口 启动服务。之后就是 请求进来经过handlerRequest 处理 最后在 respond 结束
+先分析一下callback 中的代码 
+```
+/**
+   * Return a request handler callback
+   * for node's native http server.
+   *
+   * @return {Function}
+   * @api public
+   */
+  const compose = require('koa-compose');
+ 
+  callback() {
+    // 把多个中间件组合成一个中间件 compose 为
+    const fn = compose(this.middleware);
+ 
+    if (!this.listenerCount('error')) this.on('error', this.onerror);
+     
+    const handleRequest = (req, res) => {
+      // 根据node 原生的 req, res 创建一个
+      const ctx = this.createContext(req, res);
+      return this.handleRequest(ctx, fn);
+    };
+ 
+    return handleRequest;
+  } 
+ 
+ 
+ 
+ 
+'use strict'
+ 
+ 
+/**
+ * Expose compositor.
+ */
+ 
+module.exports = compose
+ 
+/**
+ * Compose `middleware` returning
+ * a fully valid middleware comprised
+ * of all those which are passed.
+ *
+ * @param {Array} middleware
+ * @return {Function}
+ * @api public
+ */
+ 
+function compose (middleware) {
+  if (!Array.isArray(middleware)) throw new TypeError('Middleware stack must be an array!')
+  for (const fn of middleware) {
+    if (typeof fn !== 'function') throw new TypeError('Middleware must be composed of functions!')
+  }
+ 
+  /**
+   * @param {Object} context
+   * @return {Promise}
+   * @api public
+   */
+ 
+  return function (context, next) {
+    // last called middleware #
+    let index = -1
+    return dispatch(0)
+    function dispatch (i) {
+      // 如果在一个中间件中多次调用 next方法 则会抛错
+      if (i <= index) return Promise.reject(new Error('next() called multiple times'))
+      index = i
+      // 取出中间件
+      let fn = middleware[i]
+      // 如果中间件执行完的话 把next 赋值给 fn
+      if (i === middleware.length) fn = next
+      // 直接返回promise
+      if (!fn) return Promise.resolve()
+      try {
+        // 在 async function 中 本身就返回 promise 之所以用Promise.resolve 包一层的话 主要是为了兼容普通中间件函数
+        // dispath 其实就是next 函数 绑定了下一个中间件  await next()的时候 其实就是在执行下一个中间件
+        // 这样中间件就自动执行了起来
+        return Promise.resolve(fn(context, dispatch.bind(null, i + 1)));
+      } catch (err) {
+        return Promise.reject(err)
+      }
+    }
+  }
+}
+```
+
+请求进来以后 执行
+
+```
+const handleRequest = (req, res) => {
+   // 根据node 原生的 req, res 创建一个 ctx 对象
+   const ctx = this.createContext(req, res);
+    
+   return this.handleRequest(ctx, fn);
+};
+ 
+ 
+  /**
+   * Initialize a new context.
+   *
+   * @api private
+   */
+  createContext(req, res) {
+    const context = Object.create(this.context);
+    const request = context.request = Object.create(this.request);
+    const response = context.response = Object.create(this.response);
+    context.app = request.app = response.app = this;
+    context.req = request.req = response.req = req;
+    context.res = request.res = response.res = res;
+    request.ctx = response.ctx = context;
+    request.response = response;
+    response.request = request;
+    context.originalUrl = request.originalUrl = req.url;
+    context.state = {};
+    return context;
+  }
+ 
+ 
+  /**
+   * Handle request in callback.
+   *
+   * @api private
+   */
+   
+  handleRequest(ctx, fnMiddleware) {
+    const res = ctx.res;
+    res.statusCode = 404;
+    // 错误用ctx.onerror 处理
+    const onerror = err => ctx.onerror(err);
+    // 响应用 respond 函数处理
+    const handleResponse = () => respond(ctx);
+    onFinished(res, onerror);
+    // 开始触发中间件的执行 返回一个promise 如果有错误的话 就被catch捕获 执行onerror 请求执行完以后 执行 handleResponse响应
+    return fnMiddleware(ctx).then(handleResponse).catch(onerror);
+  }
+```
+## 四.co的实现原理 如何将generator 函数转化为async 函数的
+generator和async 唯一的区别就是async会自动执行，而generator每次都要调用next函数。
+
+```
+/**
+   * Use the given middleware `fn`.
+   *
+   * Old-style middleware will be converted.
+   *
+   * @param {Function} fn
+   * @return {Application} self
+   * @api public
+   */
+  const convert = require('koa-convert');
+  use(fn) {
+    if (isGeneratorFunction(fn)) {
+      deprecate('Support for generators will be removed in v3. ' +
+                'See the documentation for examples of how to convert old middleware ' +
+                'https://github.com/koajs/koa/blob/master/docs/migration.md');
+      // 把generator fn 转换成正常的 fn
+      fn = convert(fn);
+    }
+  }
+   
+const co = require('co')
+ 
+ 
+// 转换函数 
+function convert (mw) {
+  // 如果中间件不是函数的话 抛错
+  if (typeof mw !== 'function') {
+    throw new TypeError('middleware must be a function')
+  }
+  // 如果不是genarator 函数的话 直接返回
+  if (mw.constructor.name !== 'GeneratorFunction') {
+    // assume it's Promise-based middleware
+    return mw
+  }
+  // 转换完的函数
+  const converted = function (ctx, next) {
+     // 关键代码
+     return co.call(ctx, mw.call(ctx, createGenerator(next)))
+  }
+  converted._name = mw._name || mw.name
+  return converted
+}
+ 
+function * createGenerator (next) {
+  return yield next()
+}
+ 
+ 
+ 
+ 
+/**
+ * Execute the generator function or a generator
+ * and return a promise.
+ *
+ * @param {Function} fn
+ * @return {Promise}
+ * @api public
+ */
+ 
+ 
+function co(gen) {
+  var ctx = this;
+  var args = slice.call(arguments, 1)
+ 
+  // we wrap everything in a promise to avoid promise chaining,
+  // which leads to memory leak errors.
+  // see https://github.com/tj/co/issues/180
+  // 返回一个promise 对象
+  return new Promise(function(resolve, reject) {
+    if (typeof gen === 'function') gen = gen.apply(ctx, args);
+    if (!gen || typeof gen.next !== 'function') return resolve(gen);
+ 
+    onFulfilled();
+ 
+    /**
+     * @param {Mixed} res
+     * @return {Promise}
+     * @api private
+     */
+     
+    function onFulfilled(res) {
+      var ret;
+      try {
+        // 执行 生成器函数
+        // {vlue:promise, done:false}
+        ret = gen.next(res);
+      } catch (e) {
+        return reject(e);
+      }
+      // 传入next
+      next(ret);
+    }
+ 
+    /**
+     * @param {Error} err
+     * @return {Promise}
+     * @api private
+     */
+ 
+    function onRejected(err) {
+      var ret;
+      try {
+        ret = gen.throw(err);
+      } catch (e) {
+        return reject(e);
+      }
+      next(ret);
+    }
+ 
+    /**
+     * Get the next value in the generator,
+     * return a promise.
+     *
+     * @param {Object} ret
+     * @return {Promise}
+     * @api private
+     */
+      
+    function next(ret) {
+      // 如果迭代器执行完以后 则返回promise 并把当前的值返回
+      if (ret.done) return resolve(ret.value);
+      // 无论ret.value 是什么 全部转化成promise
+      var value = toPromise.call(ctx, ret.value);
+      // 自动执行后面的代码
+      if (value && isPromise(value)) return value.then(onFulfilled, onRejected);
+      return onRejected(new TypeError('You may only yield a function, promise, generator, array, or object, '
+        + 'but the following object was passed: "' + String(ret.value) + '"'));
+    }
+  });
+}
+ 
+/**
+ * Convert a `yield`ed value into a promise.
+ *
+ * @param {Mixed} obj
+ * @return {Promise}
+ * @api private
+ */
+ 
+ 
+function toPromise(obj) {
+  if (!obj) return obj;
+  if (isPromise(obj)) return obj;
+  if (isGeneratorFunction(obj) || isGenerator(obj)) return co.call(this, obj);
+  if ('function' == typeof obj) return thunkToPromise.call(this, obj);
+  if (Array.isArray(obj)) return arrayToPromise.call(this, obj);
+  if (isObject(obj)) return objectToPromise.call(this, obj);
+  return obj;
+}
+```
+
+把一个generator封装在一个Promise对象中，然后再这个Promise对象中再次把它的gen.next()也封装出Promise对象，相当于这个子Promise对象完成的时候也重复调用gen.next()。
+当所有迭代完成时，把父Promise对象resolve掉。这就成了一个类async函数了。
+来一个例子
+
+```
+function* gen(){
+   const first =   yield Promise.resolve("first call")
+   console.log('first', first);
+ 
+   const second =   yield Promise.resolve("second call")
+   console.log('second', second);
+ 
+   const third =   yield Promise.resolve("third call")
+   console.log('third', third);
+ 
+   const fourth =   yield Promise.resolve("fourth call")
+   console.log('fourth', fourth);
+}
+ 
+ 
+// 目的是让 generator 自动执行next  这样就跟 async 类似
+function co(gen){
+    return new Promise((resolve, reject)=>{
+        gen = gen();
+        onFulFilled();
+        function onFulFilled(res){
+            const ret = gen.next(res)
+            next(ret)
+        }
+        function next(ret){
+            const promise = ret.value;
+            promise && promise.then(onFulFilled)
+        }
+    })
+}
+ 
+co(gen)
+ 
+ 
+// 按顺序输出
+first first call
+second second call
+third third call
+fourth fourth call
+```
+## 五.异步函数统一错误
+```
+callback() {
+    // 合并多个中间件
+    const fn = compose(this.middleware);
+    // 在app上监听error 事件
+    if (!this.listenerCount('error')) this.on('error', this.onerror);
+ 
+    const handleRequest = (req, res) => {
+      const ctx = this.createContext(req, res);
+      return this.handleRequest(ctx, fn);
+    };
+ 
+    return handleRequest;
+}
+ 
+ 
+handleRequest(ctx, fnMiddleware) {
+    const res = ctx.res;
+    res.statusCode = 404;
+    // 中间件异步函数有错误的话 执行ctx.error
+    const onerror = err => ctx.onerror(err);
+    const handleResponse = () => respond(ctx);
+    onFinished(res, onerror);
+    return fnMiddleware(ctx).then(handleResponse).catch(onerror);
+}
+ 
+ 
+ctx.onerror
+/**
+   * Default error handling.
+   *
+   * @param {Error} err
+   * @api private
+   */
+ 
+ 
+  onerror(err) {
+    // delegate
+    // 最终也触发到app上的error 事件
+    this.app.emit('error', err, this);
+  },
+ 
+  get cookies() {
+    if (!this[COOKIES]) {
+      this[COOKIES] = new Cookies(this.req, this.res, {
+        keys: this.app.keys,
+        secure: this.request.secure
+      });
+    }
+    return this[COOKIES];
+  },
+ 
+  set cookies(_cookies) {
+    this[COOKIES] = _cookies;
+  }
+};
+
+```
+
+## 六.调试
+
+基于 vscode 调试
+在项目的根目录下创建.vscode 文件夹 里面 创建 launch.json 文件
+```
+{
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "type": "node",
+        "request": "launch",
+        "name": "启动程序",
+        "skipFiles": ["<node_internals>/**"],
+        "program": "${workspaceFolder}\\src\\app.js",
+         "serverReadyAction":{
+            "pattern": "listening on port ([0-9]+)",
+            "uriFormat": "[http://localhost:%s"](http://localhost:%s/),
+             "action": "openExternally"
+         }
+      }
+    ]
+  }
+```
+然后点击 按钮开始debug调试
+参考:https://code.visualstudio.com/docs/editor/debugging
+
+## 七.koa vs Express
+![image](https://user-images.githubusercontent.com/4131679/191207974-aa21de2d-0f1c-48e8-8dcc-7aaf58565235.png)
+
+
 
 
 
