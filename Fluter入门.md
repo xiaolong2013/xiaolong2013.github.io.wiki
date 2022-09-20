@@ -1,5 +1,5 @@
 [Flutter 入门.pdf](https://github.com/xiaolong2013/xiaolong2013.github.io/files/9605695/Flutter.pdf)
-FlutterBoost 的升级
+## FlutterBoost 的升级
 虽然开源社区很活跃， star 很多，使用者也很多，但 FlutterBoost 离优秀的开源项目还很远。FlutterBoost 的问题
 存在的问题
 
