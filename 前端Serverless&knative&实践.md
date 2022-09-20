@@ -1,8 +1,10 @@
 
 ## 一、Serverless Framework
-      1. serverless 基于腾讯云厂商的一站式开发工具 & 自动扩容的应用监控平台 (中文站)  
-      2. 安装 serverless cli
-          npm install serverless -g  
+   ```
+   1. serverless 基于腾讯云厂商的一站式开发工具 & 自动扩容的应用监控平台 (中文站)  
+   2. 安装 serverless cli
+   npm install serverless -g  
+  ``` 
  <img width="1056" alt="image2022-2-22_11-45-53" src="https://user-images.githubusercontent.com/4131679/190891452-48a45f77-b4a1-41f4-a31f-e30179f97116.png">
 
    ### 3.从 官网上看 serverless 支持部署到 knative         
