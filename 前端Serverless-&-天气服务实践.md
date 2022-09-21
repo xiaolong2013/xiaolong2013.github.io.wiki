@@ -8,7 +8,7 @@
 * 根据订阅收到的天气信息进行企业微信通知。
 ### 1.1 根据以上的需求 拆分出的服务为 weather-service、weather-store、weather-event-source、weather-wechat-notify 四个服务
 ![image](https://user-images.githubusercontent.com/4131679/190892118-9eb9ba6e-b9ca-43ab-99e9-3736460c3f84.png)
-weather-store 主要是接受从 cronjob 事件更新存储天气信息，存为 文件 data.json
+****weather-store 主要是接受从 cronjob 事件更新存储天气信息，存为 文件 data.json****
 逻辑部分
 ![image](https://user-images.githubusercontent.com/4131679/190892129-b12161a2-dbb1-4b88-90a5-bfa499e7202d.png)
 天气Api 为 高德开放api 需自己申请开通服务
